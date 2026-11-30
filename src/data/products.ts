@@ -43,7 +43,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'nike-air-max-dn',
     name: 'Nike Air Max Dn',
-    category: 'Lifestyle',
+    category: 'Lifestyles',
     price: 160,
     badge: 'Just In',
     colorsCount: 5,

@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom';
-import { ShoppingBag, ArrowRight } from 'lucide-react';
+import { ShoppingBag } from 'lucide-react';
 import { PRODUCTS } from '../../data/products';
 import { useShop } from '../../context/ShopContext';
 

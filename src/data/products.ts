@@ -1,7 +1,7 @@
 export interface Product {
   id: string;
   name: string;
-  category: "Men's Shoes" | "Women's Shoes" | 'Running' | 'Basketball' | 'Lifestyle';
+  category: "Men's Shoes" | "Women's Shoes" | 'Running' | 'Basketball' | 'Lifestyles';
   price: number;
   originalPrice?: number;
   badge?: string;

@@ -71,24 +71,24 @@ export function CheckoutPage() {
   if (cart.length === 0) {
     return (
       <main className="max-w-[1360px] mx-auto px-7 py-10 pb-20">
-        <div className="text-center py-16 px-6 bg-nike-light rounded-xl">
-          <ShoppingBag size={44} strokeWidth={1.6} className="mx-auto text-nike-black" />
-          <h3 className="text-2xl font-bold mt-4 mb-2">Your Nike Bag is Empty</h3>
-          <p className="text-nike-gray max-w-md mx-auto mb-6">
+        <div className="text-center py-16 px-6 bg-[#141416] border border-neutral-800 rounded-xl">
+          <ShoppingBag size={44} strokeWidth={1.6} className="mx-auto text-white" />
+          <h3 className="text-2xl font-bold mt-4 mb-2 text-white">Your Nike Bag is Empty</h3>
+          <p className="text-neutral-400 max-w-md mx-auto mb-6">
             Once you add sneakers to your bag, they will appear here on{' '}
-            <strong className="text-nike-black">/checkout</strong> ready to place
+            <strong className="text-white">/checkout</strong> ready to place
             an order.
           </p>
           <div className="flex justify-center gap-3 flex-wrap">
             <Link
               to="/"
-              className="inline-flex items-center justify-center bg-nike-black text-white font-semibold text-[15px] px-6 py-3.5 rounded-full hover:opacity-85 transition-opacity"
+              className="inline-flex items-center justify-center bg-white text-[#0a0a0a] font-semibold text-[15px] px-6 py-3.5 rounded-full hover:bg-neutral-200 transition-colors"
             >
               Shop Nike Sneakers
             </Link>
             <Link
               to="/orders"
-              className="inline-flex items-center justify-center border border-neutral-300 text-nike-black font-semibold text-[15px] px-6 py-3.5 rounded-full hover:border-nike-black transition-colors"
+              className="inline-flex items-center justify-center border border-neutral-700 text-white font-semibold text-[15px] px-6 py-3.5 rounded-full hover:border-white transition-colors"
             >
               View Past Orders (/orders)
             </Link>
@@ -101,10 +101,10 @@ export function CheckoutPage() {
   return (
     <main className="max-w-[1360px] mx-auto px-7 py-10 pb-20">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight">Bag & Checkout</h1>
-        <p className="text-nike-gray text-[15px] mt-1">
+        <h1 className="text-3xl font-bold tracking-tight text-white">Bag & Checkout</h1>
+        <p className="text-neutral-400 text-[15px] mt-1">
           Review your Nike gear, enter delivery details, and submit your order to{' '}
-          <Link to="/orders" className="underline font-semibold text-nike-black">
+          <Link to="/orders" className="underline font-semibold text-white">
             /orders
           </Link>
           .
@@ -118,17 +118,17 @@ export function CheckoutPage() {
         {/* Left Column: Bag Items + Delivery & Payment Forms */}
         <div className="lg:col-span-7">
           {/* Bag Items Section */}
-          <section className="border-b border-neutral-200 pb-8 mb-8">
-            <div className="text-xl font-bold mb-5 flex items-center justify-between">
+          <section className="border-b border-neutral-800 pb-8 mb-8">
+            <div className="text-xl font-bold mb-5 flex items-center justify-between text-white">
               <span>
                 1. Your Bag ({cart.length} {cart.length === 1 ? 'item' : 'items'})
               </span>
-              <Link to="/" className="text-sm font-semibold underline">
+              <Link to="/" className="text-sm font-semibold underline text-neutral-300 hover:text-white">
                 Continue Shopping
               </Link>
             </div>
 
-            <div className="divide-y divide-neutral-200">
+            <div className="divide-y divide-neutral-800">
               {cart.map((item) => (
                 <div
                   key={`${item.product.id}-${item.size}`}
@@ -137,11 +137,11 @@ export function CheckoutPage() {
                   <img
                     src={item.product.image}
                     alt={item.product.name}
-                    className="w-32 h-32 rounded-lg object-cover bg-nike-light shrink-0"
+                    className="w-32 h-32 rounded-lg object-cover bg-[#18181b] border border-neutral-800 shrink-0"
                   />
                   <div className="flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex justify-between gap-3">
+                      <div className="flex justify-between gap-3 text-white">
                         <h3 className="text-base font-semibold">
                           {item.product.name}
                         </h3>
@@ -149,22 +149,22 @@ export function CheckoutPage() {
                           ${(item.product.price * item.quantity).toFixed(2)}
                         </span>
                       </div>
-                      <p className="text-sm text-nike-gray mt-0.5">
+                      <p className="text-sm text-neutral-400 mt-0.5">
                         {item.product.category}
                       </p>
-                      <p className="text-sm text-nike-gray">
+                      <p className="text-sm text-neutral-400">
                         Colorway: {item.product.colorway}
                       </p>
-                      <p className="text-sm text-nike-gray">
-                        Size: <strong className="text-nike-black">{item.size}</strong>
+                      <p className="text-sm text-neutral-400">
+                        Size: <strong className="text-white">{item.size}</strong>
                       </p>
                     </div>
 
                     <div className="flex items-center gap-4 mt-3">
-                      <div className="inline-flex items-center border border-neutral-200 rounded-full overflow-hidden">
+                      <div className="inline-flex items-center border border-neutral-700 bg-[#141416] rounded-full overflow-hidden text-white">
                         <button
                           type="button"
-                          className="w-8 h-8 flex items-center justify-center font-semibold hover:bg-nike-light transition-colors"
+                          className="w-8 h-8 flex items-center justify-center font-semibold hover:bg-neutral-800 transition-colors"
                           onClick={() =>
                             updateQuantity(item.product.id, item.size, -1)
                           }
@@ -177,7 +177,7 @@ export function CheckoutPage() {
                         </span>
                         <button
                           type="button"
-                          className="w-8 h-8 flex items-center justify-center font-semibold hover:bg-nike-light transition-colors"
+                          className="w-8 h-8 flex items-center justify-center font-semibold hover:bg-neutral-800 transition-colors"
                           onClick={() =>
                             updateQuantity(item.product.id, item.size, 1)
                           }
@@ -189,7 +189,7 @@ export function CheckoutPage() {
 
                       <button
                         type="button"
-                        className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-nike-light transition-colors text-nike-gray hover:text-nike-black"
+                        className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-neutral-800 transition-colors text-neutral-400 hover:text-white"
                         onClick={() => removeFromCart(item.product.id, item.size)}
                         title="Remove from bag"
                         aria-label="Remove item"
@@ -204,21 +204,21 @@ export function CheckoutPage() {
           </section>
 
           {/* Shipping Address Form */}
-          <section className="border-b border-neutral-200 pb-8 mb-8">
-            <h2 className="text-xl font-bold mb-5 flex items-center justify-between">
+          <section className="border-b border-neutral-800 pb-8 mb-8">
+            <h2 className="text-xl font-bold mb-5 flex items-center justify-between text-white">
               <span>2. Delivery Options</span>
               <Truck size={20} />
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="fullName" className="text-[13px] font-semibold">
+                <label htmlFor="fullName" className="text-[13px] font-semibold text-neutral-300">
                   Full Name
                 </label>
                 <input
                   id="fullName"
                   type="text"
-                  className="px-3.5 py-3 border border-neutral-300 rounded-lg text-[15px] outline-none focus:border-nike-black transition-colors"
+                  className="px-3.5 py-3 bg-[#141416] text-white border border-neutral-800 rounded-lg text-[15px] outline-none focus:border-white transition-colors"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   required
@@ -226,13 +226,13 @@ export function CheckoutPage() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="email" className="text-[13px] font-semibold">
+                <label htmlFor="email" className="text-[13px] font-semibold text-neutral-300">
                   Email Address
                 </label>
                 <input
                   id="email"
                   type="email"
-                  className="px-3.5 py-3 border border-neutral-300 rounded-lg text-[15px] outline-none focus:border-nike-black transition-colors"
+                  className="px-3.5 py-3 bg-[#141416] text-white border border-neutral-800 rounded-lg text-[15px] outline-none focus:border-white transition-colors"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -240,13 +240,13 @@ export function CheckoutPage() {
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label htmlFor="address" className="text-[13px] font-semibold">
+                <label htmlFor="address" className="text-[13px] font-semibold text-neutral-300">
                   Street Address
                 </label>
                 <input
                   id="address"
                   type="text"
-                  className="px-3.5 py-3 border border-neutral-300 rounded-lg text-[15px] outline-none focus:border-nike-black transition-colors"
+                  className="px-3.5 py-3 bg-[#141416] text-white border border-neutral-800 rounded-lg text-[15px] outline-none focus:border-white transition-colors"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   required
@@ -254,13 +254,13 @@ export function CheckoutPage() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="city" className="text-[13px] font-semibold">
+                <label htmlFor="city" className="text-[13px] font-semibold text-neutral-300">
                   City & State
                 </label>
                 <input
                   id="city"
                   type="text"
-                  className="px-3.5 py-3 border border-neutral-300 rounded-lg text-[15px] outline-none focus:border-nike-black transition-colors"
+                  className="px-3.5 py-3 bg-[#141416] text-white border border-neutral-800 rounded-lg text-[15px] outline-none focus:border-white transition-colors"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   required
@@ -268,13 +268,13 @@ export function CheckoutPage() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="postalCode" className="text-[13px] font-semibold">
+                <label htmlFor="postalCode" className="text-[13px] font-semibold text-neutral-300">
                   Postal Code
                 </label>
                 <input
                   id="postalCode"
                   type="text"
-                  className="px-3.5 py-3 border border-neutral-300 rounded-lg text-[15px] outline-none focus:border-nike-black transition-colors"
+                  className="px-3.5 py-3 bg-[#141416] text-white border border-neutral-800 rounded-lg text-[15px] outline-none focus:border-white transition-colors"
                   value={postalCode}
                   onChange={(e) => setPostalCode(e.target.value)}
                   required
@@ -282,13 +282,13 @@ export function CheckoutPage() {
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label htmlFor="country" className="text-[13px] font-semibold">
+                <label htmlFor="country" className="text-[13px] font-semibold text-neutral-300">
                   Country / Region
                 </label>
                 <input
                   id="country"
                   type="text"
-                  className="px-3.5 py-3 border border-neutral-300 rounded-lg text-[15px] outline-none focus:border-nike-black transition-colors"
+                  className="px-3.5 py-3 bg-[#141416] text-white border border-neutral-800 rounded-lg text-[15px] outline-none focus:border-white transition-colors"
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
                   required
@@ -299,7 +299,7 @@ export function CheckoutPage() {
 
           {/* Payment Method Section */}
           <section>
-            <h2 className="text-xl font-bold mb-5 flex items-center justify-between">
+            <h2 className="text-xl font-bold mb-5 flex items-center justify-between text-white">
               <span>3. Payment Method</span>
               <CreditCard size={20} />
             </h2>
@@ -316,8 +316,8 @@ export function CheckoutPage() {
                   onClick={() => setPaymentMethod(option.value)}
                   className={`border rounded-lg p-3 flex items-center justify-center text-sm font-semibold transition-all ${
                     paymentMethod === option.value
-                      ? 'border-nike-black bg-nike-light'
-                      : 'border-neutral-200 hover:border-neutral-400'
+                      ? 'border-white bg-white text-[#0a0a0a]'
+                      : 'border-neutral-800 bg-[#141416] text-neutral-300 hover:border-neutral-600'
                   }`}
                 >
                   {option.label}
@@ -325,10 +325,10 @@ export function CheckoutPage() {
               ))}
             </div>
 
-            <div className="bg-nike-light px-4 py-3.5 rounded-lg text-sm flex items-center gap-2.5">
+            <div className="bg-[#141416] border border-neutral-800 px-4 py-3.5 rounded-lg text-sm flex items-center gap-2.5 text-neutral-300">
               <ShieldCheck size={18} className="text-nike-green shrink-0" />
               <span>
-                Selected payment: <strong>{paymentMethod}</strong> (Demo student
+                Selected payment: <strong className="text-white">{paymentMethod}</strong> (Demo student
                 checkout — no real charge)
               </span>
             </div>
@@ -336,10 +336,10 @@ export function CheckoutPage() {
         </div>
 
         {/* Right Column: Order Summary Sidebar */}
-        <aside className="lg:col-span-5 bg-nike-light rounded-xl p-7 lg:sticky lg:top-24">
-          <h2 className="text-[22px] font-bold mb-5">Summary</h2>
+        <aside className="lg:col-span-5 bg-[#141416] border border-neutral-800 rounded-xl p-7 lg:sticky lg:top-24">
+          <h2 className="text-[22px] font-bold mb-5 text-white">Summary</h2>
 
-          <div className="bg-white rounded-lg p-3.5 text-[13px] mb-5 border-l-4 border-nike-green">
+          <div className="bg-[#1c1c1e] rounded-lg p-3.5 text-[13px] mb-5 border-l-4 border-nike-green text-neutral-200">
             {shippingCost === 0 ? (
               <strong>You qualify for Free Nike Member Shipping!</strong>
             ) : (
@@ -354,14 +354,14 @@ export function CheckoutPage() {
             <input
               type="text"
               placeholder="Promo code (NIKE20)"
-              className="flex-1 px-3 py-2.5 border border-neutral-300 rounded-lg text-sm bg-white outline-none focus:border-nike-black"
+              className="flex-1 px-3 py-2.5 border border-neutral-700 rounded-lg text-sm bg-[#1c1c1e] text-white placeholder:text-neutral-500 outline-none focus:border-white"
               value={promoInput}
               onChange={(e) => setPromoInput(e.target.value)}
             />
             <button
               type="button"
               onClick={handleApplyPromo}
-              className="px-4 py-2.5 rounded-lg bg-white border border-nike-black font-semibold text-[13px] hover:bg-neutral-100 transition-colors"
+              className="px-4 py-2.5 rounded-lg bg-[#1c1c1e] border border-neutral-600 text-white font-semibold text-[13px] hover:bg-neutral-800 transition-colors"
             >
               Apply
             </button>
@@ -378,7 +378,7 @@ export function CheckoutPage() {
             </p>
           )}
 
-          <div className="flex justify-between text-[15px] mb-3 text-neutral-800">
+          <div className="flex justify-between text-[15px] mb-3 text-neutral-300">
             <span>Subtotal</span>
             <span>${cartSubtotal.toFixed(2)}</span>
           </div>
@@ -390,33 +390,33 @@ export function CheckoutPage() {
             </div>
           )}
 
-          <div className="flex justify-between text-[15px] mb-3 text-neutral-800">
+          <div className="flex justify-between text-[15px] mb-3 text-neutral-300">
             <span>Estimated Shipping & Handling</span>
             <span>
               {shippingCost === 0 ? 'Free' : `$${shippingCost.toFixed(2)}`}
             </span>
           </div>
 
-          <div className="flex justify-between text-[15px] mb-3 text-neutral-800">
+          <div className="flex justify-between text-[15px] mb-3 text-neutral-300">
             <span>Estimated Tax (8%)</span>
             <span>${estimatedTax.toFixed(2)}</span>
           </div>
 
-          <div className="flex justify-between text-[17px] font-bold border-y border-neutral-300 py-4 my-4">
+          <div className="flex justify-between text-[17px] font-bold border-y border-neutral-800 py-4 my-4 text-white">
             <span>Total</span>
             <span>${orderTotal.toFixed(2)}</span>
           </div>
 
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-2 bg-nike-black text-white font-semibold text-base py-4 rounded-full hover:opacity-85 transition-opacity"
+            className="w-full inline-flex items-center justify-center gap-2 bg-white text-[#0a0a0a] font-semibold text-base py-4 rounded-full hover:bg-neutral-200 transition-colors"
           >
             Place Order <ArrowRight size={18} />
           </button>
 
-          <p className="text-xs text-nike-gray mt-3.5 text-center">
+          <p className="text-xs text-neutral-400 mt-3.5 text-center">
             By placing your order, you will be redirected to{' '}
-            <strong className="text-nike-black">/orders</strong> to view your
+            <strong className="text-white">/orders</strong> to view your
             confirmation and tracking status.
           </p>
         </aside>

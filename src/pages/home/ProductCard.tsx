@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex flex-col">
-      <div className="relative bg-nike-light aspect-square overflow-hidden rounded-lg mb-3">
+      <div className="relative bg-[#18181b] border border-neutral-800/80 aspect-square overflow-hidden rounded-lg mb-3">
         <img
           src={product.image}
           alt={product.name}
@@ -28,20 +28,20 @@ export function ProductCard({ product }: { product: Product }) {
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
         {product.badge && (
-          <span className="absolute top-3 left-3 bg-white text-nike-orange text-xs font-bold px-2.5 py-1 rounded shadow-xs">
+          <span className="absolute top-3 left-3 bg-[#111113]/90 backdrop-blur-xs border border-neutral-700 text-nike-orange text-xs font-bold px-2.5 py-1 rounded">
             {product.badge}
           </span>
         )}
         <button
           type="button"
-          className="absolute top-3 right-3 w-8.5 h-8.5 rounded-full bg-white flex items-center justify-center shadow-xs hover:scale-110 transition-transform"
+          className="absolute top-3 right-3 w-8.5 h-8.5 rounded-full bg-[#111113]/90 backdrop-blur-xs border border-neutral-700 flex items-center justify-center hover:scale-110 transition-transform"
           onClick={() => toggleFavorite(product.id)}
           aria-label={`Favorite ${product.name}`}
         >
           <Heart
             size={17}
-            fill={isFav ? '#111111' : 'none'}
-            color="#111111"
+            fill={isFav ? '#ffffff' : 'none'}
+            color="#ffffff"
           />
         </button>
       </div>
@@ -52,14 +52,14 @@ export function ProductCard({ product }: { product: Product }) {
             {product.badge}
           </span>
         )}
-        <h3 className="text-base font-semibold text-nike-black">{product.name}</h3>
-        <p className="text-sm text-nike-gray">
+        <h3 className="text-base font-semibold text-white">{product.name}</h3>
+        <p className="text-sm text-neutral-400">
           {product.category} • {product.colorsCount} Colors
         </p>
-        <div className="flex items-center gap-2 mt-1.5 text-[15px] font-semibold">
+        <div className="flex items-center gap-2 mt-1.5 text-[15px] font-semibold text-white">
           <span>${product.price.toFixed(2)}</span>
           {product.originalPrice && (
-            <span className="text-nike-gray line-through font-normal">
+            <span className="text-neutral-500 line-through font-normal">
               ${product.originalPrice.toFixed(2)}
             </span>
           )}
@@ -75,8 +75,8 @@ export function ProductCard({ product }: { product: Product }) {
               onClick={() => setSelectedSize(size)}
               className={`text-[11px] font-semibold px-2 py-1 border rounded transition-colors ${
                 selectedSize === size
-                  ? 'bg-nike-black text-white border-nike-black'
-                  : 'bg-white text-nike-black border-neutral-200 hover:border-nike-black'
+                  ? 'bg-white text-[#0a0a0a] border-white'
+                  : 'bg-[#141416] text-neutral-300 border-neutral-800 hover:border-neutral-500 hover:text-white'
               }`}
             >
               {size}
@@ -87,10 +87,10 @@ export function ProductCard({ product }: { product: Product }) {
         <button
           type="button"
           onClick={handleAdd}
-          className={`w-full text-white text-sm font-semibold py-2.5 px-4 rounded-full flex items-center justify-center gap-2 transition-colors ${
+          className={`w-full text-sm font-semibold py-2.5 px-4 rounded-full flex items-center justify-center gap-2 transition-colors ${
             justAdded
-              ? 'bg-nike-green'
-              : 'bg-nike-black hover:bg-neutral-800'
+              ? 'bg-nike-green text-white'
+              : 'bg-white text-[#0a0a0a] hover:bg-neutral-200'
           }`}
         >
           {justAdded ? (

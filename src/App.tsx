@@ -10,7 +10,7 @@ export function App() {
   return (
     <BrowserRouter>
       <ShopProvider>
-        <div id="top" className="min-h-screen flex flex-col bg-white text-nike-black">
+        <div id="top" className="min-h-screen flex flex-col bg-[#0a0a0a] text-white">
           <Header />
           <div className="flex-1">
             <Routes>

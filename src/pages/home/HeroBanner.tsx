@@ -8,7 +8,7 @@ export function HeroBanner() {
 
   return (
     <section className="my-6 mb-12">
-      <div className="group relative rounded-xl overflow-hidden bg-linear-to-br from-nike-black via-neutral-900 to-[#2b1810] text-white grid grid-cols-1 lg:grid-cols-12 items-center min-h-[480px]">
+      <div className="group relative rounded-xl overflow-hidden bg-linear-to-br from-[#141416] via-[#1c1c20] to-[#2b1810] border border-neutral-800 text-white grid grid-cols-1 lg:grid-cols-12 items-center min-h-[480px]">
         <div className="lg:col-span-7 p-8 sm:p-14 z-10">
           <span className="inline-block text-sm font-bold uppercase tracking-widest text-[#ff6b2b] mb-3">
             Feel The Unreal
@@ -25,12 +25,11 @@ export function HeroBanner() {
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
-              className="inline-flex items-center justify-center gap-2 bg-white text-nike-black font-semibold text-[15px] px-6 py-3.5 rounded-full hover:bg-neutral-200 transition-colors"
+              className="inline-flex items-center justify-center gap-2 bg-white text-[#0a0a0a] font-semibold text-[15px] px-6 py-3.5 rounded-full hover:bg-neutral-200 transition-colors"
               onClick={() => addToCart(heroProduct, 'US 10')}
             >
               <ShoppingBag size={18} /> Quick Add ($160)
             </button>
-            
           </div>
         </div>
 

@@ -1,21 +1,33 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
-import { PRODUCTS } from '../../data/products';
 import { useShop } from '../../context/ShopContext';
+
+// Resets on fresh page load/reload, persists across route navigation until reload
+let hasScrolledDown = false;
 
 export function HeroBanner() {
   const { setSelectedCategory, setSearchQuery } = useShop();
+  const [showScrollCue, setShowScrollCue] = useState(() => !hasScrolledDown);
 
-  // Match Air Jordan 41 or any Jordan in PRODUCTS, falling back to PRODUCTS[0]
-  const heroProduct =
-    PRODUCTS.find((p) => p.name.toLowerCase().includes('jordan 41')) ??
-    PRODUCTS.find((p) => p.name.toLowerCase().includes('jordan')) ??
-    PRODUCTS[0];
+  useEffect(() => {
+    if (!showScrollCue) return;
 
-  // Upgrade Unsplash width for crisp full-bleed viewport rendering
-  const heroImageUrl = heroProduct?.image.replace('w=900', 'w=1800');
+    const handleScroll = () => {
+      if (window.scrollY > 10) {
+        hasScrolledDown = true;
+        setShowScrollCue(false);
+        window.removeEventListener('scroll', handleScroll);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [showScrollCue]);
 
   const handleScrollToCatalog = () => {
+    hasScrolledDown = true;
+    setShowScrollCue(false);
     setSearchQuery('');
     setSelectedCategory('All');
     document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
@@ -23,66 +35,56 @@ export function HeroBanner() {
 
   return (
     <section className="group relative w-full h-[calc(100svh-4rem)] lg:h-[calc(100svh-6.25rem)] min-h-[560px] bg-[#050505] text-white overflow-hidden select-none">
-      {/* Full-Bleed Background Visual */}
+      {/* Full-Bleed Widescreen Hero Image (served from public/jordan.avif) */}
       <img
-        src={heroImageUrl}
+        src="/jordan.avif"
         alt="Air Jordan 41 Amethyst"
-        className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01] group-hover:scale-105 transition-transform duration-1000 ease-out"
+        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
       />
 
-      {/* Cinematic Top & Radial Studio Vignette */}
+      {/* Bottom Gradient Scrim for Crisp Text Contrast */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(0,0,0,0.12)_0%,rgba(5,5,5,0.72)_78%,#050505_100%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] bg-linear-to-t from-black/90 via-black/45 to-transparent"
       />
 
-      {/* Bottom Gradient Scrim Blending Seamlessly into Page Background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-linear-to-t from-[#0a0a0a] via-[#0a0a0a]/70 to-transparent"
-      />
-
-      {/* Editorial Content Anchored Above the Fold */}
+      {/* Centered Editorial Copy & Pill CTA */}
       <div className="relative z-10 h-full max-w-[1440px] mx-auto px-6 sm:px-12 pb-16 sm:pb-20 flex flex-col items-center justify-end text-center">
-        <div className="flex flex-col items-center max-w-3xl">
-          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-[13px] font-semibold uppercase tracking-widest text-white/95 mb-4">
+        <div className="flex flex-col items-center max-w-2xl">
+          <span className="text-xs sm:text-[14px] font-semibold tracking-wide text-white/95 mb-1.5 drop-shadow">
             Available Now
           </span>
 
-          <h1 className="font-display font-black text-5xl sm:text-7xl lg:text-[88px] leading-[0.92] uppercase tracking-tight text-white mb-4 drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)]">
+          <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-[72px] leading-[0.94] uppercase tracking-tight text-white mb-2.5 drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)]">
             AIR JORDAN 41
           </h1>
 
-          <p className="text-sm sm:text-lg font-normal text-neutral-200 max-w-xl mb-8 drop-shadow">
+          <p className="text-xs sm:text-[16px] font-normal text-neutral-200 mb-6 drop-shadow">
             Unlock unlimited control. Now in &apos;Amethyst&apos;.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3.5">
-            <Link
-              to="/jordan"
-              className="inline-flex items-center justify-center bg-white text-[#0a0a0a] font-semibold text-sm sm:text-[15px] px-8 py-3 rounded-full hover:bg-neutral-200 active:scale-[0.98] transition-all"
-            >
-              Shop
-            </Link>
-
-            <button
-              type="button"
-              onClick={handleScrollToCatalog}
-              className="inline-flex items-center justify-center bg-black/40 backdrop-blur-md text-white border border-white/30 font-semibold text-sm sm:text-[15px] px-7 py-3 rounded-full hover:bg-white/15 hover:border-white active:scale-[0.98] transition-all cursor-pointer"
-            >
-              Explore All
-            </button>
-          </div>
+          <Link
+            to="/jordan"
+            className="inline-flex items-center justify-center bg-white text-[#111111] font-semibold text-sm sm:text-[15px] px-7 py-2.5 rounded-full hover:bg-neutral-200 active:scale-[0.98] transition-all"
+          >
+            Shop
+          </Link>
         </div>
 
-        {/* Scroll Cue to Prevent False-Floor UX on Full-Screen Hero */}
+        {/* Scroll Indicator: visible on enter/reload, permanently disappears once scrolled down */}
         <button
           type="button"
           onClick={handleScrollToCatalog}
           aria-label="Scroll to product catalog"
-          className="absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center text-white/65 hover:text-white transition-colors"
+          aria-hidden={!showScrollCue}
+          tabIndex={showScrollCue ? 0 : -1}
+          className={`absolute bottom-5 left-1/2 -translate-x-1/2 text-white/70 hover:text-white transition-all duration-300 ${
+            showScrollCue
+              ? 'opacity-100 translate-y-0'
+              : 'opacity-0 translate-y-2 pointer-events-none'
+          }`}
         >
-          <ChevronDown size={22} className="animate-bounce" />
+          <ChevronDown size={22} className={showScrollCue ? 'animate-bounce' : ''} />
         </button>
       </div>
     </section>

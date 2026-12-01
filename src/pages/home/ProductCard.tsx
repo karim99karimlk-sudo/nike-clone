@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag, Check } from 'lucide-react';
 import { type Product } from '../../data/products';
 import { useShop } from '../../context/ShopContext';
@@ -21,14 +22,16 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group flex flex-col">
       <div className="relative bg-[#18181b] border border-neutral-800/80 aspect-square overflow-hidden rounded-lg mb-3">
-        <img
-          src={product.image}
-          alt={product.name}
-          loading="lazy"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-        />
+        <Link to={`/product/${product.id}`} className="block w-full h-full">
+          <img
+            src={product.image}
+            alt={product.name}
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        </Link>
         {product.badge && (
-          <span className="absolute top-3 left-3 bg-[#111113]/90 backdrop-blur-xs border border-neutral-700 text-nike-orange text-xs font-bold px-2.5 py-1 rounded">
+          <span className="pointer-events-none absolute top-3 left-3 bg-[#111113]/90 backdrop-blur-xs border border-neutral-700 text-nike-orange text-xs font-bold px-2.5 py-1 rounded">
             {product.badge}
           </span>
         )}
@@ -46,13 +49,15 @@ export function ProductCard({ product }: { product: Product }) {
         </button>
       </div>
 
-      <div className="flex flex-col gap-0.5 flex-1">
+      <Link to={`/product/${product.id}`} className="flex flex-col gap-0.5 flex-1">
         {product.badge && (
           <span className="text-nike-orange text-[13px] font-semibold">
             {product.badge}
           </span>
         )}
-        <h3 className="text-base font-semibold text-white">{product.name}</h3>
+        <h3 className="text-base font-semibold text-white group-hover:text-neutral-300 transition-colors">
+          {product.name}
+        </h3>
         <p className="text-sm text-neutral-400">
           {product.category} • {product.colorsCount} Colors
         </p>
@@ -64,7 +69,7 @@ export function ProductCard({ product }: { product: Product }) {
             </span>
           )}
         </div>
-      </div>
+      </Link>
 
       <div className="mt-3 flex flex-col gap-2">
         <div className="flex flex-wrap gap-1.5" aria-label="Select Shoe Size">

@@ -1,97 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingBag, ArrowRight, Flame } from 'lucide-react';
-import { type Product } from '../data/products';
+import { ALL_PRODUCTS } from '../data/products';
 import { useShop } from '../context/ShopContext';
 import { ProductCard } from './home/ProductCard';
 
-export const JORDAN_PRODUCTS: Product[] = [
-  {
-    id: 'air-jordan-1-retro-high',
-    name: 'Air Jordan 1 Retro High OG "Bred Toe"',
-    category: 'Basketball',
-    price: 180,
-    badge: 'OG Classic',
-    colorsCount: 3,
-    image:
-      'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80',
-    description:
-      'Familiar but always fresh, the iconic Air Jordan 1 is remastered for today\'s sneakerhead culture with premium full-grain leather and classic Varsity Red overlays.',
-    sizes: ['US 7.5', 'US 8', 'US 9', 'US 9.5', 'US 10', 'US 10.5', 'US 11'],
-    colorway: 'Black / Varsity Red / Summit White',
-  },
-  {
-    id: 'air-jordan-4-retro-thunder',
-    name: 'Air Jordan 4 Retro "Bred Reimagined"',
-    category: 'Basketball',
-    price: 215,
-    badge: 'SNKRS Exclusive',
-    colorsCount: 2,
-    image:
-      'https://images.unsplash.com/photo-1597045566677-8cf032ed6634?auto=format&fit=crop&w=900&q=80',
-    description:
-      'Originally released in 1989, the Air Jordan 4 returns with supple tumbled leather, signature mesh quarter panels, and visible Air-Sole cushioning.',
-    sizes: ['US 8', 'US 8.5', 'US 9', 'US 9.5', 'US 10', 'US 11', 'US 12'],
-    colorway: 'Black / Fire Red / Cement Grey',
-  },
-  {
-    id: 'air-jordan-11-gratitude',
-    name: 'Air Jordan 11 Retro "Space Jam"',
-    category: 'Basketball',
-    price: 230,
-    badge: 'Bestseller',
-    colorsCount: 2,
-    image:
-      'https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?auto=format&fit=crop&w=900&q=80',
-    description:
-      'Tinker Hatfield\'s patent-leather masterpiece delivers championship shine, carbon-fiber stability, and full-length Air cushioning on and off the court.',
-    sizes: ['US 8', 'US 9', 'US 9.5', 'US 10', 'US 10.5', 'US 11', 'US 12'],
-    colorway: 'Black / Concord / White',
-  },
-  {
-    id: 'air-jordan-3-white-cement',
-    name: 'Air Jordan 3 Retro "Black Cement"',
-    category: 'Lifestyles',
-    price: 200,
-    badge: 'Heritage',
-    colorsCount: 4,
-    image:
-      'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=900&q=80',
-    description:
-      'The first Jordan silhouette to feature the iconic Jumpman logo and elephant-print overlays returns in true-to-1988 form.',
-    sizes: ['US 7', 'US 8', 'US 9', 'US 10', 'US 10.5', 'US 11', 'US 13'],
-    colorway: 'Black / Fire Red / Cement Grey / Sail',
-  },
-  {
-    id: 'jordan-luka-3-midnight',
-    name: 'Jordan Luka 3 "Midnight Racer"',
-    category: 'Basketball',
-    price: 130,
-    badge: 'Court Ready',
-    colorsCount: 5,
-    image:
-      'https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=900&q=80',
-    description:
-      'Built for Luka Dončić\'s step-back separation, featuring full-length Cushlon 3.0 foam and a high-speed IsoPlate frame.',
-    sizes: ['US 8', 'US 8.5', 'US 9', 'US 9.5', 'US 10', 'US 11', 'US 12'],
-    colorway: 'Anthracite / Hyper Jade / Crimson',
-  },
-  {
-    id: 'air-jordan-1-low-travis',
-    name: 'Air Jordan 1 Low OG "Shadow"',
-    category: 'Lifestyles',
-    price: 140,
-    originalPrice: 160,
-    badge: 'Trending',
-    colorsCount: 4,
-    image:
-      'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=900&q=80',
-    description:
-      'Low-profile versatility meets 1985 heritage with premium leather overlays, Wings heel stamping, and encapsulated Air cushioning.',
-    sizes: ['US 7', 'US 8', 'US 8.5', 'US 9', 'US 10', 'US 11'],
-    colorway: 'Black / Medium Grey / White',
-  },
-];
+export const JORDAN_PRODUCTS = ALL_PRODUCTS;
 
 const JORDAN_FILTERS = ['All', 'Retro Icons', 'Court Performance', 'Streetwear'];
 
@@ -99,7 +13,9 @@ export function JordanPage() {
   const { addToCart, searchQuery } = useShop();
   const [activeFilter, setActiveFilter] = useState('All');
 
-  const featuredJordan = JORDAN_PRODUCTS[0];
+  const featuredJordan =
+    JORDAN_PRODUCTS.find((p) => p.id === 'air-jordan-1-retro-high') ??
+    JORDAN_PRODUCTS[0];
 
   const filteredJordans = JORDAN_PRODUCTS.filter((item) => {
     const matchesSearch =

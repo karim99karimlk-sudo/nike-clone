@@ -1,6 +1,6 @@
 import { HeroBanner } from './HeroBanner';
 import { ShopBySport } from './ShopBySport';
-import { ProductCatalog } from './ProductCatalog';
+import { TopPicksJordan } from './TopPicksJordan';
 import { MemberBanner } from './MemberBanner';
 
 export function HomePage() {
@@ -8,8 +8,8 @@ export function HomePage() {
     <main className="w-full">
       <HeroBanner />
       <ShopBySport />
-      <div id="catalog" className="max-w-[1360px] mx-auto px-5 sm:px-7 pt-14 scroll-mt-20">
-        <ProductCatalog />
+      <TopPicksJordan />
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-7 pt-14">
         <MemberBanner />
       </div>
     </main>

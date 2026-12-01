@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
-import { PRODUCTS, INITIAL_ORDERS, type Product, type CartItem, type Order } from '../data/products';
+import type { Product, CartItem, Order } from '../data/products';
 
 interface ShopContextType {
   cart: CartItem[];
@@ -9,7 +9,7 @@ interface ShopContextType {
   selectedCategory: string;
   setSearchQuery: (q: string) => void;
   setSelectedCategory: (cat: string) => void;
-  addToCart: (product: Product, size: string) => void;
+  addToCart: (product: Product, size: string, quantity?: number) => void;
   removeFromCart: (productId: string, size: string) => void;
   updateQuantity: (productId: string, size: string, delta: number) => void;
   toggleFavorite: (productId: string) => void;
@@ -24,39 +24,26 @@ interface ShopContextType {
 
 const ShopContext = createContext<ShopContextType | undefined>(undefined);
 
-const DEFAULT_CART: CartItem[] = [
-  {
-    product: PRODUCTS[0], // Nike Air Max Dn
-    size: 'US 10',
-    quantity: 1,
-  },
-  {
-    product: PRODUCTS[2], // Nike Dunk Low Retro
-    size: 'US 9',
-    quantity: 1,
-  },
-];
-
 export function ShopProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem('nike_clone_cart');
-      return saved ? JSON.parse(saved) : DEFAULT_CART;
+      return saved ? JSON.parse(saved) : [];
     } catch {
-      return DEFAULT_CART;
+      return [];
     }
   });
 
   const [orders, setOrders] = useState<Order[]>(() => {
     try {
       const saved = localStorage.getItem('nike_clone_orders');
-      return saved ? JSON.parse(saved) : INITIAL_ORDERS;
+      return saved ? JSON.parse(saved) : [];
     } catch {
-      return INITIAL_ORDERS;
+      return [];
     }
   });
 
-  const [favorites, setFavorites] = useState<string[]>(['nike-air-max-dn']);
+  const [favorites, setFavorites] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -76,7 +63,8 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     }
   }, [orders]);
 
-  const addToCart = (product: Product, size: string) => {
+  const addToCart = (product: Product, size: string, quantity = 1) => {
+    const qtyToAdd = Math.max(1, quantity);
     setCart((prev) => {
       const existingIndex = prev.findIndex(
         (item) => item.product.id === product.id && item.size === size
@@ -85,11 +73,11 @@ export function ShopProvider({ children }: { children: ReactNode }) {
         const updated = [...prev];
         updated[existingIndex] = {
           ...updated[existingIndex],
-          quantity: updated[existingIndex].quantity + 1,
+          quantity: updated[existingIndex].quantity + qtyToAdd,
         };
         return updated;
       }
-      return [...prev, { product, size, quantity: 1 }];
+      return [...prev, { product, size, quantity: qtyToAdd }];
     });
   };
 

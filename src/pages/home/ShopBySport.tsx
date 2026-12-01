@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useShop } from '../../context/ShopContext';
 import basketballImg from '../../assets/home/jordan.avif';
 import newArrivalsImg from '../../assets/home/jordan (1).avif';
 import footballImg from '../../assets/home/jordan (2).avif';
@@ -62,7 +62,7 @@ const SPORT_ITEMS: SportCardItem[] = [
 ];
 
 export function ShopBySport() {
-  const { setSelectedCategory, setSearchQuery } = useShop();
+  const navigate = useNavigate();
   const trackRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -95,16 +95,14 @@ export function ShopBySport() {
     });
   };
 
-  const handleCardClick = (category: string) => {
-    setSearchQuery('');
-    setSelectedCategory(category);
-    document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+  const handleCardClick = () => {
+    navigate('/jordan');
   };
 
   return (
-    <section className="w-full bg-[#0a0a0a] pt-10 sm:pt-14 pb-6">
+    <section id="shop-by-sport" className="w-full bg-[#0a0a0a] pt-10 sm:pt-14 pb-6 scroll-mt-16">
       {/* Section Header Row */}
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-7 lg:px-12 mb-5 flex items-center justify-between gap-4">
+      <div className="max-w-[1440px] mx-auto pl-6 pr-5 sm:pl-10 sm:pr-7 lg:pl-14 lg:pr-12 mb-5 flex items-center justify-between gap-4">
         <h2 className="text-base sm:text-xl font-extrabold uppercase tracking-tight text-white">
           SHOP BY SPORT
         </h2>
@@ -145,18 +143,18 @@ export function ShopBySport() {
       <div
         ref={trackRef}
         onScroll={updateScrollButtons}
-        className="flex gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory px-5 sm:px-7 lg:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory pl-6 pr-5 sm:pl-10 sm:pr-7 lg:pl-[max(3.5rem,calc((100%-1440px)/2+3.5rem))] lg:pr-12 scroll-pl-6 sm:scroll-pl-10 lg:scroll-pl-[max(3.5rem,calc((100%-1440px)/2+3.5rem))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {SPORT_ITEMS.map((sport) => (
           <div
             key={sport.id}
             role="button"
             tabIndex={0}
-            onClick={() => handleCardClick(sport.category)}
+            onClick={() => handleCardClick()}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                handleCardClick(sport.category);
+                handleCardClick();
               }
             }}
             className="group relative shrink-0 snap-start w-[80vw] sm:w-[46vw] lg:w-[30.5%] xl:w-[31.2%] aspect-[3/4] overflow-hidden bg-[#141416] cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-white"

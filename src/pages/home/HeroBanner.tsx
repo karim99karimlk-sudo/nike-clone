@@ -25,12 +25,12 @@ export function HeroBanner() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [showScrollCue]);
 
-  const handleScrollToCatalog = () => {
+  const handleScrollDown = () => {
     hasScrolledDown = true;
     setShowScrollCue(false);
     setSearchQuery('');
     setSelectedCategory('All');
-    document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('shop-by-sport')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -74,8 +74,8 @@ export function HeroBanner() {
         {/* Scroll Indicator: visible on enter/reload, permanently disappears once scrolled down */}
         <button
           type="button"
-          onClick={handleScrollToCatalog}
-          aria-label="Scroll to product catalog"
+          onClick={handleScrollDown}
+          aria-label="Scroll to Shop by Sport"
           aria-hidden={!showScrollCue}
           tabIndex={showScrollCue ? 0 : -1}
           className={`absolute bottom-5 left-1/2 -translate-x-1/2 text-white/70 hover:text-white transition-all duration-300 ${

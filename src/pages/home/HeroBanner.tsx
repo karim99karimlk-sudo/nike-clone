@@ -34,7 +34,7 @@ export function HeroBanner() {
   };
 
   return (
-    <section className="group relative w-full h-[calc(100svh-4rem)] lg:h-[calc(100svh-6.25rem)] min-h-[560px] bg-[#050505] text-white overflow-hidden select-none">
+    <section className="group relative w-full h-[60svh] min-h-[360px] md:h-[calc(100svh-4rem)] md:min-h-[560px] lg:h-[calc(100svh-6.25rem)] bg-[#050505] text-white overflow-hidden select-none">
       {/* Full-Bleed Widescreen Hero Image (served from public/jordan.avif) */}
       <img
         src="/jordan.avif"
@@ -49,7 +49,7 @@ export function HeroBanner() {
       />
 
       {/* Centered Editorial Copy & Pill CTA */}
-      <div className="relative z-10 h-full max-w-[1440px] mx-auto px-6 sm:px-12 pb-16 sm:pb-20 flex flex-col items-center justify-end text-center">
+      <div className="relative z-10 h-full max-w-[1440px] mx-auto px-6 sm:px-12 pb-12 sm:pb-16 lg:pb-20 flex flex-col items-center justify-end text-center">
         <div className="flex flex-col items-center max-w-2xl">
           <span className="text-xs sm:text-[14px] font-semibold tracking-wide text-white/95 mb-1.5 drop-shadow">
             Available Now

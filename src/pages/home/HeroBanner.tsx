@@ -34,7 +34,7 @@ export function HeroBanner() {
   };
 
   return (
-    <section className="group relative w-full h-[60svh] min-h-[360px] md:h-[calc(100svh-4rem)] md:min-h-[560px] lg:h-[calc(100svh-6.25rem)] bg-[#050505] text-white overflow-hidden select-none">
+    <section className="group relative w-full h-[80svh] min-h-[360px] md:h-[calc(100svh-4rem)] md:min-h-[560px] lg:h-[calc(100svh-6.25rem)] bg-[#050505] text-white overflow-hidden select-none">
       {/* Full-Bleed Widescreen Hero Image (served from public/jordan.avif) */}
       <img
         src="/jordan.avif"

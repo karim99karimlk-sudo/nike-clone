@@ -4,7 +4,7 @@ import { ProductCard } from './ProductCard';
 
 const CATEGORIES = [
   'All',
-  'Lifestyle',
+  'Lifestyles',
   'Running',
   'Basketball',
   "Men's Shoes",

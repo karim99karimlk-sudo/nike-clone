@@ -3,6 +3,7 @@ import { ShopProvider } from './context/ShopContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/home/HomePage';
+import { JordanPage } from './pages/JordanPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { OrdersPage } from './pages/OrdersPage';
 
@@ -15,6 +16,7 @@ export function App() {
           <div className="flex-1">
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/jordan" element={<JordanPage />} />
               <Route path="/checkout" element={<CheckoutPage />} />
               <Route path="/orders" element={<OrdersPage />} />
             </Routes>

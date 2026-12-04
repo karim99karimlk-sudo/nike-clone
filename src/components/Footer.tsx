@@ -7,24 +7,25 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-11">
           <div>
             <h4 className="font-display text-sm tracking-wider uppercase mb-3.5">
-              Featured
+              Collections
             </h4>
             <ul className="space-y-2.5 text-[13px] text-neutral-400">
-              <li><Link to="/" className="hover:text-white transition-colors">Air Max Dn</Link></li>
-              <li><Link to="/" className="hover:text-white transition-colors">Air Force 1</Link></li>
-              <li><Link to="/" className="hover:text-white transition-colors">Jordan 1 Retro</Link></li>
-              <li><Link to="/" className="hover:text-white transition-colors">Pegasus Running</Link></li>
+              <li><Link to="/jordan" className="hover:text-white transition-colors">Jordan Brand</Link></li>
+              <li><Link to="/nikeskims" className="hover:text-white transition-colors">NikeSKIMS</Link></li>
+              <li><Link to="/sportswear" className="hover:text-white transition-colors">Sportswear</Link></li>
+              <li><Link to="/gifts" className="hover:text-white transition-colors">Gift Guide</Link></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-display text-sm tracking-wider uppercase mb-3.5">
-              Project Routes
+              Shopping
             </h4>
             <ul className="space-y-2.5 text-[13px] text-neutral-400">
-              <li><Link to="/" className="hover:text-white transition-colors">Home Storefront (/)</Link></li>
-              <li><Link to="/checkout" className="hover:text-white transition-colors">Bag & Checkout (/checkout)</Link></li>
-              <li><Link to="/orders" className="hover:text-white transition-colors">Order History (/orders)</Link></li>
+              <li><Link to="/" className="hover:text-white transition-colors">Home Storefront</Link></li>
+              <li><Link to="/search" className="hover:text-white transition-colors">Search Catalog</Link></li>
+              <li><Link to="/favorites" className="hover:text-white transition-colors">Favorites</Link></li>
+              <li><Link to="/checkout" className="hover:text-white transition-colors">Bag & Checkout</Link></li>
             </ul>
           </div>
 
@@ -46,8 +47,8 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-[13px] text-neutral-400">
               <li><a href="#top" className="hover:text-white transition-colors">Student Front-End Project</a></li>
-              <li><a href="#top" className="hover:text-white transition-colors">React + TypeScript + Tailwind CSS</a></li>
-              <li><a href="#top" className="hover:text-white transition-colors">Multi-Page React Router</a></li>
+              <li><a href="#top" className="hover:text-white transition-colors">React 19 + TypeScript + Tailwind v4</a></li>
+              <li><a href="#top" className="hover:text-white transition-colors">Multi-Page React Router + Vitest</a></li>
             </ul>
           </div>
         </div>
@@ -55,9 +56,9 @@ export function Footer() {
         <div className="border-t border-neutral-800 pt-6 flex flex-wrap justify-between gap-4 text-xs text-neutral-500">
           <span>© 2026 Nike Clone Student Project. Built with React, TypeScript, Tailwind CSS & Vite.</span>
           <div className="flex gap-5">
-            <Link to="/" className="hover:text-white transition-colors">Guides</Link>
+            <Link to="/search" className="hover:text-white transition-colors">Search</Link>
             <Link to="/checkout" className="hover:text-white transition-colors">Terms of Sale</Link>
-            <Link to="/orders" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link to="/orders" className="hover:text-white transition-colors">Orders</Link>
           </div>
         </div>
       </div>

@@ -11,11 +11,10 @@ import {
   Trash2,
   Truck,
 } from 'lucide-react';
-import { ALL_PRODUCTS, getProductById } from '../data/products';
+import { ALL_PRODUCTS, getProductById, type Product } from '../data/products';
 import { useShop } from '../context/ShopContext';
 
-export function ProductPage() {
-  const { id } = useParams<{ id: string }>();
+function ProductDetail({ product }: { product: Product }) {
   const navigate = useNavigate();
   const {
     cart,
@@ -26,60 +25,26 @@ export function ProductPage() {
     toggleFavorite,
   } = useShop();
 
-  const product = getProductById(id);
+  const [selectedSize, setSelectedSize] = useState(
+    product.sizes[2] ?? product.sizes[0] ?? ''
+  );
+  const [quantity, setQuantity] = useState(1);
+  const [justAdded, setJustAdded] = useState(false);
 
-  const [selectedSize, setSelectedSize] = useState<string>('');
-  const [quantity, setQuantity] = useState<number>(1);
-  const [sizeError, setSizeError] = useState<boolean>(false);
-  const [justAdded, setJustAdded] = useState<boolean>(false);
-
-  // Reset local selection & scroll to top when switching products
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    setSelectedSize(product?.sizes[2] ?? product?.sizes[0] ?? '');
-    setQuantity(1);
-    setSizeError(false);
-    setJustAdded(false);
-  }, [id, product]);
-
-  if (!product) {
-    return (
-      <main className="max-w-[1360px] mx-auto px-5 sm:px-7 py-20 text-center">
-        <div className="bg-[#141416] border border-neutral-800 rounded-2xl p-12 max-w-lg mx-auto">
-          <h1 className="text-2xl font-bold text-white mb-2">
-            Product Not Found
-          </h1>
-          <p className="text-neutral-400 mb-6">
-            The sneaker you&apos;re looking for isn&apos;t available or the link
-            is invalid.
-          </p>
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center bg-white text-[#0a0a0a] font-semibold px-6 py-3 rounded-full hover:bg-neutral-200 transition-colors"
-          >
-            Back to Home
-          </Link>
-        </div>
-      </main>
-    );
-  }
+  }, []);
 
   const isFav = favorites.includes(product.id);
   const existingCartItem = cart.find(
     (item) => item.product.id === product.id && item.size === selectedSize
   );
-
   const relatedProducts = ALL_PRODUCTS.filter((p) => p.id !== product.id).slice(
     0,
     4
   );
 
   const handleAddToBag = () => {
-    if (!selectedSize) {
-      setSizeError(true);
-      return;
-    }
-    setSizeError(false);
     addToCart(product, selectedSize, quantity);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1600);
@@ -87,7 +52,6 @@ export function ProductPage() {
 
   return (
     <main className="max-w-[1360px] mx-auto px-5 sm:px-7 py-8 pb-20">
-      {/* Top Breadcrumb / Back Navigation */}
       <div className="flex items-center justify-between gap-4 mb-8">
         <button
           type="button"
@@ -110,9 +74,7 @@ export function ProductPage() {
         </nav>
       </div>
 
-      {/* Main 2-Column Product Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        {/* Left: Product Image Stage */}
         <div className="lg:col-span-7 lg:sticky lg:top-24">
           <div className="relative aspect-square w-full bg-[#f5f5f5] rounded-xl overflow-hidden border border-neutral-800">
             <img
@@ -128,7 +90,6 @@ export function ProductPage() {
           </div>
         </div>
 
-        {/* Right: Product Info, Size Selector, Quantity Controls & Actions */}
         <div className="lg:col-span-5 flex flex-col">
           <div className="mb-6">
             {product.badge && (
@@ -155,48 +116,34 @@ export function ProductPage() {
             </div>
           </div>
 
-          {/* Select Size Grid */}
           <div className="mb-6">
             <div className="flex items-center justify-between mb-3">
               <span className="text-sm font-semibold text-white">
                 Select Size
               </span>
               <span className="text-xs text-neutral-400">
-                {selectedSize ? `Selected: ${selectedSize}` : 'US Sizing'}
+                Selected: {selectedSize}
               </span>
             </div>
 
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-              {product.sizes.map((size) => {
-                const isSelected = selectedSize === size;
-                return (
-                  <button
-                    key={size}
-                    type="button"
-                    onClick={() => {
-                      setSelectedSize(size);
-                      setSizeError(false);
-                    }}
-                    className={`py-3 px-2 text-sm font-semibold rounded-lg border transition-all ${
-                      isSelected
-                        ? 'bg-white text-[#0a0a0a] border-white'
-                        : 'bg-[#141416] text-neutral-200 border-neutral-800 hover:border-neutral-400 hover:text-white'
-                    }`}
-                  >
-                    {size}
-                  </button>
-                );
-              })}
+              {product.sizes.map((size) => (
+                <button
+                  key={size}
+                  type="button"
+                  onClick={() => setSelectedSize(size)}
+                  className={`py-3 px-2 text-sm font-semibold rounded-lg border transition-all ${
+                    selectedSize === size
+                      ? 'bg-white text-[#0a0a0a] border-white'
+                      : 'bg-[#141416] text-neutral-200 border-neutral-800 hover:border-neutral-400 hover:text-white'
+                  }`}
+                >
+                  {size}
+                </button>
+              ))}
             </div>
-
-            {sizeError && (
-              <p className="text-nike-orange text-xs font-semibold mt-2">
-                Please select a size before adding to bag.
-              </p>
-            )}
           </div>
 
-          {/* Quantity Selector (Add / Remove Quantity) */}
           <div className="mb-6">
             <div className="flex items-center justify-between mb-3">
               <span className="text-sm font-semibold text-white">Quantity</span>
@@ -240,7 +187,6 @@ export function ProductPage() {
             </div>
           </div>
 
-          {/* Primary Action Buttons */}
           <div className="flex flex-col gap-3 mb-6">
             <button
               type="button"
@@ -277,7 +223,6 @@ export function ProductPage() {
             </button>
           </div>
 
-          {/* Live In-Bag Controls for Currently Selected Size */}
           {existingCartItem && (
             <div className="mb-6 bg-[#141416] border border-neutral-700 rounded-xl p-4">
               <div className="flex items-center justify-between gap-3 mb-3">
@@ -343,7 +288,6 @@ export function ProductPage() {
             </div>
           )}
 
-          {/* Product Details & Description */}
           <div className="border-t border-neutral-800 pt-6 space-y-4">
             <p className="text-sm sm:text-[15px] leading-relaxed text-neutral-300">
               {product.description}
@@ -372,7 +316,6 @@ export function ProductPage() {
         </div>
       </div>
 
-      {/* More From Jordan Section */}
       <section className="mt-20 pt-10 border-t border-neutral-800">
         <h2 className="text-lg sm:text-xl font-extrabold uppercase tracking-tight text-white mb-6">
           You Might Also Like
@@ -406,4 +349,31 @@ export function ProductPage() {
   );
 }
 
-export default ProductPage;
+export function ProductPage() {
+  const { id } = useParams<{ id: string }>();
+  const product = getProductById(id);
+
+  if (!product) {
+    return (
+      <main className="max-w-[1360px] mx-auto px-5 sm:px-7 py-20 text-center">
+        <div className="bg-[#141416] border border-neutral-800 rounded-2xl p-12 max-w-lg mx-auto">
+          <h1 className="text-2xl font-bold text-white mb-2">
+            Product Not Found
+          </h1>
+          <p className="text-neutral-400 mb-6">
+            The sneaker you&apos;re looking for isn&apos;t available or the link
+            is invalid.
+          </p>
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center bg-white text-[#0a0a0a] font-semibold px-6 py-3 rounded-full hover:bg-neutral-200 transition-colors"
+          >
+            Back to Home
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  return <ProductDetail key={product.id} product={product} />;
+}

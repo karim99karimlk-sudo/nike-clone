@@ -8,7 +8,7 @@ import tatum5Img from '../assets/home/TopPicksJordan/tatum-5-by-jayson-tatum.avi
 export interface Product {
   id: string;
   name: string;
-  category: "Men's Shoes" | "Women's Shoes" | 'Running' | 'Basketball' | 'Football' | 'Lifestyles';
+  category: 'Basketball' | 'Football' | 'Lifestyles';
   price: number;
   originalPrice?: number;
   badge?: string;
@@ -127,7 +127,7 @@ export const TOP_PICKS_JORDAN: Product[] = [
   },
 ];
 
-export const JORDAN_EXTRA_PRODUCTS: Product[] = [
+const JORDAN_EXTRA_PRODUCTS: Product[] = [
   {
     id: 'air-jordan-1-retro-high',
     name: 'Air Jordan 1 Retro High OG "Bred Toe"',

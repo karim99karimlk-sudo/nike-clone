@@ -1,14 +1,50 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import type { Product, CartItem, Order } from '../data/products';
 
+export const FREE_SHIPPING_THRESHOLD = 150;
+const STANDARD_SHIPPING_FEE = 8;
+const TAX_RATE = 0.08;
+
+export interface OrderTotals {
+  subtotal: number;
+  discountAmount: number;
+  discountedSubtotal: number;
+  shipping: number;
+  tax: number;
+  total: number;
+}
+
+export function calculateOrderTotals(
+  subtotal: number,
+  discountRate = 0
+): OrderTotals {
+  const safeSubtotal = Math.max(0, subtotal);
+  const clampedRate = Math.min(1, Math.max(0, discountRate));
+  const discountAmount = Number((safeSubtotal * clampedRate).toFixed(2));
+  const discountedSubtotal = Number((safeSubtotal - discountAmount).toFixed(2));
+  const shipping =
+    discountedSubtotal >= FREE_SHIPPING_THRESHOLD || discountedSubtotal === 0
+      ? 0
+      : STANDARD_SHIPPING_FEE;
+  const tax = Number((discountedSubtotal * TAX_RATE).toFixed(2));
+  const total = Number((discountedSubtotal + shipping + tax).toFixed(2));
+
+  return {
+    subtotal: Number(safeSubtotal.toFixed(2)),
+    discountAmount,
+    discountedSubtotal,
+    shipping,
+    tax,
+    total,
+  };
+}
+
 interface ShopContextType {
   cart: CartItem[];
   orders: Order[];
   favorites: string[];
   searchQuery: string;
-  selectedCategory: string;
   setSearchQuery: (q: string) => void;
-  setSelectedCategory: (cat: string) => void;
   addToCart: (product: Product, size: string, quantity?: number) => void;
   removeFromCart: (productId: string, size: string) => void;
   updateQuantity: (productId: string, size: string, delta: number) => void;
@@ -24,28 +60,26 @@ interface ShopContextType {
 
 const ShopContext = createContext<ShopContextType | undefined>(undefined);
 
+function readStorage<T>(key: string, fallback: T): T {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? (JSON.parse(saved) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export function ShopProvider({ children }: { children: ReactNode }) {
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    try {
-      const saved = localStorage.getItem('nike_clone_cart');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  const [orders, setOrders] = useState<Order[]>(() => {
-    try {
-      const saved = localStorage.getItem('nike_clone_orders');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  const [favorites, setFavorites] = useState<string[]>([]);
+  const [cart, setCart] = useState<CartItem[]>(() =>
+    readStorage<CartItem[]>('nike_clone_cart', [])
+  );
+  const [orders, setOrders] = useState<Order[]>(() =>
+    readStorage<Order[]>('nike_clone_orders', [])
+  );
+  const [favorites, setFavorites] = useState<string[]>(() =>
+    readStorage<string[]>('nike_clone_favorites', [])
+  );
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
 
   useEffect(() => {
     try {
@@ -62,6 +96,14 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       // ignore storage errors
     }
   }, [orders]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('nike_clone_favorites', JSON.stringify(favorites));
+    } catch {
+      // ignore storage errors
+    }
+  }, [favorites]);
 
   const addToCart = (product: Product, size: string, quantity = 1) => {
     const qtyToAdd = Math.max(1, quantity);
@@ -120,10 +162,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     paymentMethod: string,
     discountRate = 0
   ): Order => {
-    const discountedSubtotal = Math.max(0, cartSubtotal * (1 - discountRate));
-    const shipping = discountedSubtotal >= 150 || discountedSubtotal === 0 ? 0 : 8;
-    const tax = Number((discountedSubtotal * 0.08).toFixed(2));
-    const total = Number((discountedSubtotal + shipping + tax).toFixed(2));
+    const totals = calculateOrderTotals(cartSubtotal, discountRate);
 
     const today = new Date();
     const deliveryDate = new Date(today);
@@ -142,10 +181,10 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       estimatedDelivery: `Arrives by ${formatDate(deliveryDate)}`,
       status: 'Confirmed',
       items: [...cart],
-      subtotal: Number(discountedSubtotal.toFixed(2)),
-      shipping,
-      tax,
-      total,
+      subtotal: totals.discountedSubtotal,
+      shipping: totals.shipping,
+      tax: totals.tax,
+      total: totals.total,
       shippingAddress,
       paymentMethod,
     };
@@ -162,9 +201,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
         orders,
         favorites,
         searchQuery,
-        selectedCategory,
         setSearchQuery,
-        setSelectedCategory,
         addToCart,
         removeFromCart,
         updateQuantity,

@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
-import { useShop } from '../../context/ShopContext';
 
 // Resets on fresh page load/reload, persists across route navigation until reload
 let hasScrolledDown = false;
 
 export function HeroBanner() {
-  const { setSelectedCategory, setSearchQuery } = useShop();
   const [showScrollCue, setShowScrollCue] = useState(() => !hasScrolledDown);
 
   useEffect(() => {
@@ -28,27 +26,22 @@ export function HeroBanner() {
   const handleScrollDown = () => {
     hasScrolledDown = true;
     setShowScrollCue(false);
-    setSearchQuery('');
-    setSelectedCategory('All');
     document.getElementById('shop-by-sport')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <section className="group relative w-full h-[80svh] min-h-[360px] md:h-[calc(100svh-4rem)] md:min-h-[560px] lg:h-[calc(100svh-6.25rem)] bg-[#050505] text-white overflow-hidden select-none">
-      {/* Full-Bleed Widescreen Hero Image (served from public/jordan.avif) */}
       <img
         src="/jordan.avif"
         alt="Air Jordan 41 Amethyst"
         className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
       />
 
-      {/* Bottom Gradient Scrim for Crisp Text Contrast */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] bg-linear-to-t from-black/90 via-black/45 to-transparent"
       />
 
-      {/* Centered Editorial Copy & Pill CTA */}
       <div className="relative z-10 h-full max-w-[1440px] mx-auto px-6 sm:px-12 pb-12 sm:pb-16 lg:pb-20 flex flex-col items-center justify-end text-center">
         <div className="flex flex-col items-center max-w-2xl">
           <span className="text-xs sm:text-[14px] font-semibold tracking-wide text-white/95 mb-1.5 drop-shadow">
@@ -71,7 +64,6 @@ export function HeroBanner() {
           </Link>
         </div>
 
-        {/* Scroll Indicator: visible on enter/reload, permanently disappears once scrolled down */}
         <button
           type="button"
           onClick={handleScrollDown}
@@ -90,5 +82,3 @@ export function HeroBanner() {
     </section>
   );
 }
-
-export default HeroBanner;

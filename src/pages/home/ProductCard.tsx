@@ -1,27 +1,15 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, ShoppingBag, Check } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { type Product } from '../../data/products';
 import { useShop } from '../../context/ShopContext';
 
 export function ProductCard({ product }: { product: Product }) {
-  const { addToCart, favorites, toggleFavorite } = useShop();
-  const [selectedSize, setSelectedSize] = useState(
-    product.sizes[2] || product.sizes[0]
-  );
-  const [justAdded, setJustAdded] = useState(false);
-
+  const { favorites, toggleFavorite } = useShop();
   const isFav = favorites.includes(product.id);
-
-  const handleAdd = () => {
-    addToCart(product, selectedSize);
-    setJustAdded(true);
-    setTimeout(() => setJustAdded(false), 1200);
-  };
 
   return (
     <article className="group flex flex-col">
-      <div className="relative bg-[#18181b] border border-neutral-800/80 aspect-square overflow-hidden rounded-lg mb-3">
+      <div className="relative bg-[#f5f5f5] border border-neutral-800/80 aspect-square overflow-hidden rounded-lg mb-3">
         <Link to={`/product/${product.id}`} className="block w-full h-full">
           <img
             src={product.image}
@@ -70,45 +58,6 @@ export function ProductCard({ product }: { product: Product }) {
           )}
         </div>
       </Link>
-
-      <div className="mt-3 flex flex-col gap-2">
-        <div className="flex flex-wrap gap-1.5" aria-label="Select Shoe Size">
-          {product.sizes.slice(0, 5).map((size) => (
-            <button
-              key={size}
-              type="button"
-              onClick={() => setSelectedSize(size)}
-              className={`text-[11px] font-semibold px-2 py-1 border rounded transition-colors ${
-                selectedSize === size
-                  ? 'bg-white text-[#0a0a0a] border-white'
-                  : 'bg-[#141416] text-neutral-300 border-neutral-800 hover:border-neutral-500 hover:text-white'
-              }`}
-            >
-              {size}
-            </button>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={handleAdd}
-          className={`w-full text-sm font-semibold py-2.5 px-4 rounded-full flex items-center justify-center gap-2 transition-colors ${
-            justAdded
-              ? 'bg-nike-green text-white'
-              : 'bg-white text-[#0a0a0a] hover:bg-neutral-200'
-          }`}
-        >
-          {justAdded ? (
-            <>
-              <Check size={16} /> Added ({selectedSize})
-            </>
-          ) : (
-            <>
-              <ShoppingBag size={16} /> Add to Bag
-            </>
-          )}
-        </button>
-      </div>
     </article>
   );
 }

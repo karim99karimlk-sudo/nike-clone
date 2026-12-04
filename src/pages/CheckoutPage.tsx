@@ -10,34 +10,81 @@ import {
   ShoppingBag,
   ArrowRight,
 } from 'lucide-react';
-import { useShop } from '../context/ShopContext';
+import {
+  useShop,
+  calculateOrderTotals,
+  FREE_SHIPPING_THRESHOLD,
+} from '../context/ShopContext';
+
+interface CheckoutFormErrors {
+  fullName?: string;
+  email?: string;
+  address?: string;
+  city?: string;
+  postalCode?: string;
+  country?: string;
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const POSTAL_REGEX = /^[A-Za-z0-9\s-]{3,10}$/;
 
 export function CheckoutPage() {
   const { cart, cartSubtotal, updateQuantity, removeFromCart, placeOrder } =
     useShop();
   const navigate = useNavigate();
 
-  const [fullName, setFullName] = useState('Alex Mercer');
-  const [email, setEmail] = useState('alex.mercer@university.edu');
-  const [address, setAddress] = useState('742 Evergreen Terrace, Apt 4B');
-  const [city, setCity] = useState('Portland, OR');
-  const [postalCode, setPostalCode] = useState('97205');
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [address, setAddress] = useState('');
+  const [city, setCity] = useState('');
+  const [postalCode, setPostalCode] = useState('');
   const [country, setCountry] = useState('United States');
   const [paymentMethod, setPaymentMethod] = useState('Visa ending in 4242');
+  const [errors, setErrors] = useState<CheckoutFormErrors>({});
 
   const [promoInput, setPromoInput] = useState('');
   const [promoApplied, setPromoApplied] = useState(false);
   const [promoError, setPromoError] = useState('');
 
   const discountRate = promoApplied ? 0.2 : 0;
-  const discountAmount = Number((cartSubtotal * discountRate).toFixed(2));
-  const discountedSubtotal = Number((cartSubtotal - discountAmount).toFixed(2));
-  const shippingCost =
-    discountedSubtotal >= 150 || discountedSubtotal === 0 ? 0 : 8;
-  const estimatedTax = Number((discountedSubtotal * 0.08).toFixed(2));
-  const orderTotal = Number(
-    (discountedSubtotal + shippingCost + estimatedTax).toFixed(2)
-  );
+  const totals = calculateOrderTotals(cartSubtotal, discountRate);
+
+  const handleFillDemo = () => {
+    setFullName('Alex Mercer');
+    setEmail('alex.mercer@university.edu');
+    setAddress('742 Evergreen Terrace, Apt 4B');
+    setCity('Portland, OR');
+    setPostalCode('97205');
+    setCountry('United States');
+    setErrors({});
+  };
+
+  const clearFieldError = (field: keyof CheckoutFormErrors) => {
+    setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
+  };
+
+  const validateForm = (): CheckoutFormErrors => {
+    const nextErrors: CheckoutFormErrors = {};
+    if (fullName.trim().length < 2) {
+      nextErrors.fullName = 'Please enter your full name (at least 2 characters).';
+    }
+    if (!EMAIL_REGEX.test(email.trim())) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+    if (address.trim().length < 5) {
+      nextErrors.address = 'Please enter a complete street address.';
+    }
+    if (city.trim().length < 2) {
+      nextErrors.city = 'Please enter your city and state.';
+    }
+    if (!POSTAL_REGEX.test(postalCode.trim())) {
+      nextErrors.postalCode = 'Enter a valid postal code (3–10 characters).';
+    }
+    if (country.trim().length < 2) {
+      nextErrors.country = 'Please enter your country or region.';
+    }
+    return nextErrors;
+  };
 
   const handleApplyPromo = () => {
     if (promoInput.trim().toUpperCase() === 'NIKE20') {
@@ -52,14 +99,20 @@ export function CheckoutPage() {
     e.preventDefault();
     if (cart.length === 0) return;
 
+    const validationErrors = validateForm();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
     const createdOrder = placeOrder(
       {
-        fullName,
-        email,
-        address,
-        city,
-        postalCode,
-        country,
+        fullName: fullName.trim(),
+        email: email.trim(),
+        address: address.trim(),
+        city: city.trim(),
+        postalCode: postalCode.trim(),
+        country: country.trim(),
       },
       paymentMethod,
       discountRate
@@ -67,6 +120,13 @@ export function CheckoutPage() {
 
     navigate(`/orders?newOrder=${createdOrder.id}`);
   };
+
+  const inputClass = (hasError?: string) =>
+    `px-3.5 py-3 bg-[#141416] text-white border rounded-lg text-[15px] outline-none transition-colors ${
+      hasError
+        ? 'border-nike-orange focus:border-nike-orange'
+        : 'border-neutral-800 focus:border-white'
+    }`;
 
   if (cart.length === 0) {
     return (
@@ -81,10 +141,10 @@ export function CheckoutPage() {
           </p>
           <div className="flex justify-center gap-3 flex-wrap">
             <Link
-              to="/"
+              to="/jordan"
               className="inline-flex items-center justify-center bg-white text-[#0a0a0a] font-semibold text-[15px] px-6 py-3.5 rounded-full hover:bg-neutral-200 transition-colors"
             >
-              Shop Nike Sneakers
+              Shop Jordan Sneakers
             </Link>
             <Link
               to="/orders"
@@ -112,6 +172,7 @@ export function CheckoutPage() {
       </div>
 
       <form
+        noValidate
         className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start"
         onSubmit={handlePlaceOrder}
       >
@@ -123,7 +184,7 @@ export function CheckoutPage() {
               <span>
                 1. Your Bag ({cart.length} {cart.length === 1 ? 'item' : 'items'})
               </span>
-              <Link to="/" className="text-sm font-semibold underline text-neutral-300 hover:text-white">
+              <Link to="/jordan" className="text-sm font-semibold underline text-neutral-300 hover:text-white">
                 Continue Shopping
               </Link>
             </div>
@@ -134,17 +195,22 @@ export function CheckoutPage() {
                   key={`${item.product.id}-${item.size}`}
                   className="flex gap-5 py-5 first:pt-0 last:pb-0"
                 >
-                  <img
-                    src={item.product.image}
-                    alt={item.product.name}
-                    className="w-32 h-32 rounded-lg object-cover bg-[#18181b] border border-neutral-800 shrink-0"
-                  />
+                  <Link to={`/product/${item.product.id}`} className="shrink-0">
+                    <img
+                      src={item.product.image}
+                      alt={item.product.name}
+                      className="w-32 h-32 rounded-lg object-cover bg-[#f5f5f5] border border-neutral-800"
+                    />
+                  </Link>
                   <div className="flex-1 flex flex-col justify-between">
                     <div>
                       <div className="flex justify-between gap-3 text-white">
-                        <h3 className="text-base font-semibold">
+                        <Link
+                          to={`/product/${item.product.id}`}
+                          className="text-base font-semibold hover:underline"
+                        >
                           {item.product.name}
-                        </h3>
+                        </Link>
                         <span className="text-base font-semibold">
                           ${(item.product.price * item.quantity).toFixed(2)}
                         </span>
@@ -205,10 +271,19 @@ export function CheckoutPage() {
 
           {/* Shipping Address Form */}
           <section className="border-b border-neutral-800 pb-8 mb-8">
-            <h2 className="text-xl font-bold mb-5 flex items-center justify-between text-white">
-              <span>2. Delivery Options</span>
-              <Truck size={20} />
-            </h2>
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-xl font-bold flex items-center gap-2.5 text-white">
+                <span>2. Delivery Options</span>
+                <Truck size={20} />
+              </h2>
+              <button
+                type="button"
+                onClick={handleFillDemo}
+                className="text-xs font-semibold px-3.5 py-1.5 rounded-full border border-neutral-700 text-neutral-300 hover:text-white hover:border-white transition-colors"
+              >
+                Fill Demo Info
+              </button>
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
@@ -218,11 +293,20 @@ export function CheckoutPage() {
                 <input
                   id="fullName"
                   type="text"
-                  className="px-3.5 py-3 bg-[#141416] text-white border border-neutral-800 rounded-lg text-[15px] outline-none focus:border-white transition-colors"
+                  placeholder="Alex Mercer"
+                  aria-invalid={Boolean(errors.fullName)}
+                  className={inputClass(errors.fullName)}
                   value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  required
+                  onChange={(e) => {
+                    setFullName(e.target.value);
+                    clearFieldError('fullName');
+                  }}
                 />
+                {errors.fullName && (
+                  <span className="text-xs text-nike-orange font-medium">
+                    {errors.fullName}
+                  </span>
+                )}
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -232,11 +316,20 @@ export function CheckoutPage() {
                 <input
                   id="email"
                   type="email"
-                  className="px-3.5 py-3 bg-[#141416] text-white border border-neutral-800 rounded-lg text-[15px] outline-none focus:border-white transition-colors"
+                  placeholder="you@example.com"
+                  aria-invalid={Boolean(errors.email)}
+                  className={inputClass(errors.email)}
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    clearFieldError('email');
+                  }}
                 />
+                {errors.email && (
+                  <span className="text-xs text-nike-orange font-medium">
+                    {errors.email}
+                  </span>
+                )}
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
@@ -246,11 +339,20 @@ export function CheckoutPage() {
                 <input
                   id="address"
                   type="text"
-                  className="px-3.5 py-3 bg-[#141416] text-white border border-neutral-800 rounded-lg text-[15px] outline-none focus:border-white transition-colors"
+                  placeholder="742 Evergreen Terrace, Apt 4B"
+                  aria-invalid={Boolean(errors.address)}
+                  className={inputClass(errors.address)}
                   value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  required
+                  onChange={(e) => {
+                    setAddress(e.target.value);
+                    clearFieldError('address');
+                  }}
                 />
+                {errors.address && (
+                  <span className="text-xs text-nike-orange font-medium">
+                    {errors.address}
+                  </span>
+                )}
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -260,11 +362,20 @@ export function CheckoutPage() {
                 <input
                   id="city"
                   type="text"
-                  className="px-3.5 py-3 bg-[#141416] text-white border border-neutral-800 rounded-lg text-[15px] outline-none focus:border-white transition-colors"
+                  placeholder="Portland, OR"
+                  aria-invalid={Boolean(errors.city)}
+                  className={inputClass(errors.city)}
                   value={city}
-                  onChange={(e) => setCity(e.target.value)}
-                  required
+                  onChange={(e) => {
+                    setCity(e.target.value);
+                    clearFieldError('city');
+                  }}
                 />
+                {errors.city && (
+                  <span className="text-xs text-nike-orange font-medium">
+                    {errors.city}
+                  </span>
+                )}
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -274,11 +385,20 @@ export function CheckoutPage() {
                 <input
                   id="postalCode"
                   type="text"
-                  className="px-3.5 py-3 bg-[#141416] text-white border border-neutral-800 rounded-lg text-[15px] outline-none focus:border-white transition-colors"
+                  placeholder="97205"
+                  aria-invalid={Boolean(errors.postalCode)}
+                  className={inputClass(errors.postalCode)}
                   value={postalCode}
-                  onChange={(e) => setPostalCode(e.target.value)}
-                  required
+                  onChange={(e) => {
+                    setPostalCode(e.target.value);
+                    clearFieldError('postalCode');
+                  }}
                 />
+                {errors.postalCode && (
+                  <span className="text-xs text-nike-orange font-medium">
+                    {errors.postalCode}
+                  </span>
+                )}
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
@@ -288,11 +408,20 @@ export function CheckoutPage() {
                 <input
                   id="country"
                   type="text"
-                  className="px-3.5 py-3 bg-[#141416] text-white border border-neutral-800 rounded-lg text-[15px] outline-none focus:border-white transition-colors"
+                  placeholder="United States"
+                  aria-invalid={Boolean(errors.country)}
+                  className={inputClass(errors.country)}
                   value={country}
-                  onChange={(e) => setCountry(e.target.value)}
-                  required
+                  onChange={(e) => {
+                    setCountry(e.target.value);
+                    clearFieldError('country');
+                  }}
                 />
+                {errors.country && (
+                  <span className="text-xs text-nike-orange font-medium">
+                    {errors.country}
+                  </span>
+                )}
               </div>
             </div>
           </section>
@@ -340,12 +469,15 @@ export function CheckoutPage() {
           <h2 className="text-[22px] font-bold mb-5 text-white">Summary</h2>
 
           <div className="bg-[#1c1c1e] rounded-lg p-3.5 text-[13px] mb-5 border-l-4 border-nike-green text-neutral-200">
-            {shippingCost === 0 ? (
+            {totals.shipping === 0 ? (
               <strong>You qualify for Free Nike Member Shipping!</strong>
             ) : (
               <span>
-                Add <strong>${(150 - discountedSubtotal).toFixed(2)}</strong> more
-                to unlock Free Shipping.
+                Add{' '}
+                <strong>
+                  ${(FREE_SHIPPING_THRESHOLD - totals.discountedSubtotal).toFixed(2)}
+                </strong>{' '}
+                more to unlock Free Shipping.
               </span>
             )}
           </div>
@@ -380,31 +512,31 @@ export function CheckoutPage() {
 
           <div className="flex justify-between text-[15px] mb-3 text-neutral-300">
             <span>Subtotal</span>
-            <span>${cartSubtotal.toFixed(2)}</span>
+            <span>${totals.subtotal.toFixed(2)}</span>
           </div>
 
           {promoApplied && (
             <div className="flex justify-between text-[15px] mb-3 text-nike-green font-semibold">
               <span>Student Discount (20%)</span>
-              <span>-${discountAmount.toFixed(2)}</span>
+              <span>-${totals.discountAmount.toFixed(2)}</span>
             </div>
           )}
 
           <div className="flex justify-between text-[15px] mb-3 text-neutral-300">
             <span>Estimated Shipping & Handling</span>
             <span>
-              {shippingCost === 0 ? 'Free' : `$${shippingCost.toFixed(2)}`}
+              {totals.shipping === 0 ? 'Free' : `$${totals.shipping.toFixed(2)}`}
             </span>
           </div>
 
           <div className="flex justify-between text-[15px] mb-3 text-neutral-300">
             <span>Estimated Tax (8%)</span>
-            <span>${estimatedTax.toFixed(2)}</span>
+            <span>${totals.tax.toFixed(2)}</span>
           </div>
 
           <div className="flex justify-between text-[17px] font-bold border-y border-neutral-800 py-4 my-4 text-white">
             <span>Total</span>
-            <span>${orderTotal.toFixed(2)}</span>
+            <span>${totals.total.toFixed(2)}</span>
           </div>
 
           <button

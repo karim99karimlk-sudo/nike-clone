@@ -1,32 +1,52 @@
-# React + TypeScript + Vite
+# Nike & Jordan Storefront Clone
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A dark-mode front-end e-commerce student portfolio project inspired by Nike.com and Jordan Brand, built with **React 19**, **TypeScript**, **Tailwind CSS v4**, **React Router**, and **Vite**.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Full-Bleed Editorial Hero (`HeroBanner`)** — Responsive full-screen desktop / 80vh mobile hero featuring local `.avif` campaign imagery and a one-time dismissible scroll indicator.
+- **Reusable Horizontal Carousels (`CarouselSection`)** — Powers both **SHOP BY SPORT** and **TOP PICKS FROM JORDAN** with scroll-snap, `ResizeObserver`-aware circular arrow buttons, and aligned wide-viewport left padding.
+- **Dynamic Product Detail Page (`/product/:id`)** — Displays clicked sneaker details with an interactive US size grid, add/remove quantity controls, live in-bag controls, favorites toggle, and related recommendations.
+- **Live Search & Dedicated Search Page (`/search`)** — Instant header autocomplete dropdown with product thumbnails plus a full `/search?q=` results page.
+- **Multi-Page Collections & Wishlist** — Dedicated routes for `/jordan`, `/nikeskims`, `/sportswear`, `/gifts`, `/favorites`, and a custom `*` 404 page.
+- **Complete Bag, Checkout & Orders Flow (`/checkout`, `/orders`)** — Persistent `localStorage` state for cart, orders, and favorites, field-level checkout validation, free shipping threshold (\$150+), student promo code **`NIKE20`** (20% off), and order tracking with progress bars and "Buy Again".
+- **Accessibility & Deployment Ready** — `Escape`-key closing and body scroll lock for the mobile drawer, semantic landmarks, and `vercel.json` SPA rewrites.
 
-## React Compiler
+## Routes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Path | Description |
+| --- | --- |
+| `/` | Home storefront (Hero, Shop by Sport, Top Picks from Jordan, Member Banner) |
+| `/jordan` | Jordan Brand showcase & filterable footwear collection |
+| `/nikeskims` | NikeSKIMS curated capsule collection |
+| `/sportswear` | Nike Sportswear collection |
+| `/gifts` | Curated gift guide |
+| `/product/:id` | Dynamic product detail page with size & quantity controls |
+| `/search` | Search catalog page (`?q=`) |
+| `/favorites` | Persistent saved favorites wishlist |
+| `/checkout` | Shopping bag, delivery form with validation, promo code `NIKE20`, and order summary |
+| `/orders` | Order confirmation banner, status filtering, shipment progress bar, and Buy Again |
 
-## Expanding the Oxlint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- **React 19** + **TypeScript**
+- **Vite 8** + **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **React Router DOM v7**
+- **Lucide React** icons
+- **Vitest** + **React Testing Library**
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Run unit tests
+npm test
+
+# Type-check and build for production
+npm run build
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
